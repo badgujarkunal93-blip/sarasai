@@ -16,7 +16,7 @@ import {
   Scissors,
 } from 'lucide-react';
 import { Brand, Theme } from '@/components/workspace/Tools';
-import { InteractiveLessonDemo } from '@/components/demo/InteractiveLessonDemo';
+import { LaunchFilmPlayer } from '@/components/demo/LaunchFilmPlayer';
 import { WorkflowDiagrams } from '@/components/workflow/WorkflowDiagrams';
 import { LetterGlitchBackdrop } from '@/components/bits/LetterGlitchBackdrop';
 import { FeatureTour } from './FeatureTour';
@@ -81,7 +81,7 @@ export default function Home() {
                     start((n) => n + 1);
                   }}
                 >
-                  <Play size={14} fill="currentColor" /> Try the interactive demo{' '}
+                  <Play size={14} fill="currentColor" /> Watch launch film with sound{' '}
                   <ChevronRight size={15} />
                 </button>
                 <Link href="/notebook?kind=video" className="s-try">
@@ -90,7 +90,7 @@ export default function Home() {
               </div>
           </div>
           <div className="s-stage">
-            <InteractiveLessonDemo request={demo} />
+            <LaunchFilmPlayer playRequest={demo} />
           </div>
         </div>
 

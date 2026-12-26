@@ -65,9 +65,9 @@ test('mobile demo, keyboard search and persistent theme', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
-  await page.getByText('Quiz', { exact: true }).click();
-  await page.getByText('Water ice', { exact: true }).click();
-  await expect(page.locator('#demo').getByRole('status')).toContainText('Correct');
+  await expect(page.locator('#demo video[src="/saras-launch-film.mp4"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Unmute film' }).click();
+  await expect(page.getByRole('button', { name: 'Mute film' })).toBeVisible();
   await page.getByTitle(/^Theme/).click();
   await page.getByTitle(/^Theme/).click();
   await page.reload();
