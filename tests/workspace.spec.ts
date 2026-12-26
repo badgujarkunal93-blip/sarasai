@@ -66,8 +66,9 @@ test('mobile demo, keyboard search and persistent theme', async ({ page }) => {
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
   await expect(page.locator('#demo video[src="/saras-launch-film.mp4"]')).toBeVisible();
-  await page.getByRole('button', { name: 'Unmute film' }).click();
-  await expect(page.getByRole('button', { name: 'Mute film' })).toBeVisible();
+  await expect(page.locator('#demo .s-bar')).toHaveCount(0);
+  await expect(page.locator('#demo .s-film-bar')).toHaveCount(0);
+  await expect(page.locator('#demo .s-film-credit')).toHaveCount(0);
   await page.getByTitle(/^Theme/).click();
   await page.getByTitle(/^Theme/).click();
   await page.reload();
